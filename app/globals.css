@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-base-600;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-base-900 text-ink-100 font-body antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent/30 text-white;
+  }
+
+  /* Visible keyboard focus everywhere */
+  :focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Bounding-box corner bracket — the signature framing device,
+     reused instead of generic rounded cards throughout the page. */
+  .bbox {
+    position: relative;
+  }
+  .bbox::before,
+  .bbox::after,
+  .bbox .bbox-tr,
+  .bbox .bbox-bl {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: theme("colors.accent.DEFAULT");
+    opacity: 0.9;
+  }
+  .bbox::before {
+    top: -1px;
+    left: -1px;
+    border-top: 2px solid;
+    border-left: 2px solid;
+  }
+  .bbox::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 2px solid;
+    border-right: 2px solid;
+  }
+  .bbox .bbox-tr {
+    top: -1px;
+    right: -1px;
+    border-top: 2px solid;
+    border-right: 2px solid;
+  }
+  .bbox .bbox-bl {
+    bottom: -1px;
+    left: -1px;
+    border-bottom: 2px solid;
+    border-left: 2px solid;
+  }
+
+  .label-chip {
+    @apply font-mono text-[11px] tracking-wide uppercase text-highlight/90 bg-highlight/10 border border-highlight/30 px-2 py-0.5;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs tracking-[0.2em] uppercase text-accent-soft flex items-center gap-2;
+  }
+
+  .section-pad {
+    @apply px-6 md:px-10 lg:px-16;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-accent hover:bg-accent-soft text-white font-medium px-6 py-3 transition-colors duration-200;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 border border-base-600 hover:border-accent/60 text-ink-100 font-medium px-6 py-3 transition-colors duration-200;
+  }
+}
